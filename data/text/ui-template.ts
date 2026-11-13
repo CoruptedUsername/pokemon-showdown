@@ -47,7 +47,7 @@ export const translations: TranslationCatalog = {
 	},
 	"Types": null,
 	"Nature": null,
-	"Category": null,
+	"Category": null, // NOT USED
 	"Categories": null,
 	"Gender": null,
 	"Egg Group": null, // NOT USED
@@ -82,7 +82,7 @@ export const translations: TranslationCatalog = {
 	"Crit rate": null,
 	// TRANSLATORS: "" as in user account; "pokemon" as in someone who uses an item/move
 	"User": {
-		"": null,
+		"": null, // NOT USED
 		"pokemon": null,
 	},
 	"Required move": null,
@@ -190,7 +190,7 @@ export const translations: TranslationCatalog = {
 	"({NUMBER} turn)": null,
 	"({NUMBER} turns)": null,
 	"(After stat modifiers:)": null,
-	"Calls {MOVE}": null,
+	"Calls {MOVE}": null, // NOT USED
 	"(base: {VALUE})": null,
 	"({LOW} to {HIGH})": null,
 	"(revealed)": null,

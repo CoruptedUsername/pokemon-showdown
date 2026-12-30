@@ -5,7 +5,12 @@ export const PokedexText: { [id: IDEntry]: SpeciesText } = {
 	absolarbiter: {
 		name: 'Absol-Arbiter',
 	},
-	bulbasaur: {
-		name: "Testasaur"
-	}
+	aegibash: {
+		name: 'Aegibash',
+	},
+	aggravata: {
+		name: 'Aggravata',
+	},
+
+
 };

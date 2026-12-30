@@ -11,8 +11,9 @@ export const Sprites: import('../../../sim/dex-species').ModdedSprites = {
 		autogenCustoms: true,
 	},
 	itemSprites: {
+		itemsDirectory: "/items",
 		items: {
-			kirlianitex: 'galladite',
+			kirlianitex: 'kirlianitex',
 		},
 	},
 };

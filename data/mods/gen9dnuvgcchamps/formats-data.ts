@@ -153,6 +153,9 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		doublesTier: "DoNU Unrestricted",
 		champs: "DoNU",
 	},
+	kirliamegx: {
+		champs: "DoNU",
+	},
 	kricketot: {
 		tier: "DoNU RU",
 		doublesTier: "DoNU Unrestricted",

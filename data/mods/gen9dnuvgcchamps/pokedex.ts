@@ -8,7 +8,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		baseStats: { hp: 38, atk: 51, def: 47, spa: 65, spd: 55, spe: 62 },
 		abilities: { 0: "Inner Focus" },
 		heightm: 0.8,
-		weightkg: 20.2,
+		weightkg: 21.9,
 		color: "White",
 		eggGroups: ["Human-Like", "Amorphous"],
 		requiredItem: "Kirlianite X",

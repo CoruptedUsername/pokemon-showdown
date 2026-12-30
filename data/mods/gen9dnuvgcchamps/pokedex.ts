@@ -19,7 +19,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		baseSpecies: "Kirlia",
 		forme: "Mega",
 		types: ["Psychic", "Fairy"],
-		baseStats: { hp: 38, at: 43, df: 35, sa: 81, sd: 63, sp: 58 },
+		baseStats: { hp: 38, atk: 43, def: 35, spa: 81, spd: 63, spe: 58 },
 		abilities: { 0: "Pixilate" },
 		heightm: 0.8,
 		weightkg: 20.2,

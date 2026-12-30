@@ -70,7 +70,7 @@ export interface ModdedSprites {
 }
 
 export interface MonSprites {
-	monsDirectory: string;
+	monsDirectory?: string;
 	backDistinction: boolean;
 	shinyDistinction: boolean;
 	femaleDistinction?: boolean; // Will be set to false unless specifically enabled

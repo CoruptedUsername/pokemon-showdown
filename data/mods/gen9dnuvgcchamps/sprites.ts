@@ -5,13 +5,15 @@ export const Sprites: import('../../../sim/dex-species').ModdedSprites = {
 		defaultSpritesGen: 9,
 		copySprites: {
 			kirliamegax: "kirlia",
+			kirliamegay: "kirlia",
 		},
 		separateTeambuilderSprites: false,
 	},
 	itemSprites: {
 		itemsDirectory: "/items",
 		items: {
-			kirlianitex: 'kirlianitex',
+			kirlianitex: 'kirlianitex.png',
+			kirlianitey: 'kirlianitey.png',
 		},
 	},
 };

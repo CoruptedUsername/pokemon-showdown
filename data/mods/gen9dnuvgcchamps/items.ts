@@ -10,7 +10,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		num: 674,
 		gen: 6,
 	},
-	kirlianitex: {
+	kirlianitey: {
 		name: "Kirlianite Y",
 		spritenum: 575,
 		megaStone: { "Kirlia": "Kirlia-Mega-Y" },

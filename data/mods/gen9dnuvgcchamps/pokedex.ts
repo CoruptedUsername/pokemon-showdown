@@ -13,4 +13,18 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		eggGroups: ["Human-Like", "Amorphous"],
 		requiredItem: "Kirlianite X",
 	},
+	kirliamegay: {
+		num: 281,
+		name: "Kirlia-Mega-Y",
+		baseSpecies: "Kirlia",
+		forme: "Mega",
+		types: ["Psychic", "Fairy"],
+		baseStats: { hp: 38, at: 43, df: 35, sa: 81, sd: 63, sp: 58 },
+		abilities: { 0: "Pixilate" },
+		heightm: 0.8,
+		weightkg: 20.2,
+		color: "White",
+		eggGroups: ["Human-Like", "Amorphous"],
+		requiredItem: "Kirlianite Y",
+	},
 };

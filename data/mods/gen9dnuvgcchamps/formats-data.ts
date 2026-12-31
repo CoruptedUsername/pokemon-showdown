@@ -18,6 +18,9 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		doublesTier: "DoNU Unrestricted",
 		champs: "DoNU",
 	},
+	beldummega: {
+		champs: "DoNU",
+	},
 	bidoof: {
 		tier: "DoNU UUBL",
 		doublesTier: "DoNU Unrestricted",
@@ -69,6 +72,9 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 	cleffa: {
 		tier: "DoNU OU",
 		doublesTier: "DoNU Unrestricted",
+		champs: "DoNU",
+	},
+	cleffamega: {
 		champs: "DoNU",
 	},
 	combee: {
@@ -148,6 +154,9 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		doublesTier: "DoNU Unrestricted",
 		champs: "DoNU",
 	},
+	kakunamega: {
+		champs: "DoNU",
+	},
 	kirlia: {
 		tier: "DoNU Uber",
 		doublesTier: "DoNU Unrestricted",
@@ -180,6 +189,9 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		doublesTier: "DoNU Unrestricted",
 		champs: "DoNU",
 	},
+	litwickmega: {
+		champs: "DoNU",
+	},
 	lotad: {
 		tier: "DoNU UU",
 		doublesTier: "DoNU Unrestricted",
@@ -187,6 +199,9 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 	magikarp: {
 		tier: "DoNU RU",
 		doublesTier: "DoNU Unrestricted",
+		champs: "DoNU",
+	},
+	magikarpmega: {
 		champs: "DoNU",
 	},
 	makuhita: {
@@ -198,6 +213,9 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		doublesTier: "DoNU Unrestricted",
 		champs: "DoNU",
 	},
+	mareepmega: {
+		champs: "DoNU",
+	},
 	marill: {
 		tier: "DoNU OU",
 		doublesTier: "DoNU Unrestricted",
@@ -206,6 +224,9 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 	meditite: {
 		tier: "DoNU OU",
 		doublesTier: "DoNU Unrestricted",
+		champs: "DoNU",
+	},
+	medititemega: {
 		champs: "DoNU",
 	},
 	metapod: {
@@ -266,9 +287,18 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		doublesTier: "DoNU Unrestricted",
 		champs: "DoNU",
 	},
+	pichumegax: {
+		champs: "DoNU",
+	},
+	pichumegay: {
+		champs: "DoNU",
+	},
 	pidgey: {
 		tier: "DoNU RU",
 		doublesTier: "DoNU Unrestricted",
+		champs: "DoNU",
+	},
+	pidgeymega: {
 		champs: "DoNU",
 	},
 	pidove: {
@@ -385,6 +415,9 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		doublesTier: "DoNU Unrestricted",
 		champs: "DoNU",
 	},
+	starlymega: {
+		champs: "DoNU",
+	},
 	sunkern: {
 		tier: "DoNU RU",
 		doublesTier: "DoNU Unrestricted",
@@ -425,6 +458,9 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		doublesTier: "DoNU Unrestricted",
 		champs: "DoNU",
 	},
+	tynamomega: {
+		champs: "DoNU",
+	},
 	tyrogue: {
 		tier: "DoNU UU",
 		doublesTier: "DoNU Unrestricted",
@@ -432,6 +468,9 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 	venipede: {
 		tier: "DoNU OU",
 		doublesTier: "DoNU Unrestricted",
+		champs: "DoNU",
+	},
+	venipedemega: {
 		champs: "DoNU",
 	},
 	weedle: {
@@ -450,6 +489,9 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 	wimpod: {
 		tier: "DoNU UU",
 		doublesTier: "DoNU Unrestricted",
+		champs: "DoNU",
+	},
+	wimpodmega: {
 		champs: "DoNU",
 	},
 	wooloo: {
@@ -501,14 +543,26 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		doublesTier: "DoNU Unrestricted",
 		champs: "DoNU",
 	},
+	capsakidmega: {
+		champs: "DoNU",
+	},
 	snorunt: {
 		tier: "DoNU UUBL",
 		doublesTier: "DoNU Unrestricted",
 		champs: "DoNU",
 	},
+	snoruntmegax: {
+		champs: "DoNU",
+	},
+	snoruntmegay: {
+		champs: "DoNU",
+	},
 	swablu: {
 		tier: "DoNU OU",
 		doublesTier: "DoNU Unrestricted",
+		champs: "DoNU",
+	},
+	swablumega: {
 		champs: "DoNU",
 	},
 

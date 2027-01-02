@@ -190,7 +190,7 @@ export const translations: TranslationCatalog = {
 	"({NUMBER} turn)": null,
 	"({NUMBER} turns)": null,
 	"(After stat modifiers:)": null,
-	"Calls {MOVE}": null, // NOT USED
+	"Calls {MOVE}": null,
 	"(base: {VALUE})": null,
 	"({LOW} to {HIGH})": null,
 	"(revealed)": null,

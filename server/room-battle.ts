@@ -384,8 +384,9 @@ export class RoomBattleTimer {
 			}
 		}
 		room.update();
-		if (!this.checkTimeout()) {
-			this.timer = setTimeout(() => this.nextTick(), TICK_TIME * 1000);
+		// checkTimeout can return true without resetting the timer in FFA
+		if (!this.checkTimeout() || this.battle.gameType === 'freeforall') {
+			this.timer = setTimeout(() => this.nextTick(), TICK_TIME * SECONDS);
 		}
 	}
 	checkActivity() {
@@ -468,6 +469,8 @@ export interface RoomBattlePlayerOptions {
 	rating?: number;
 	inviteOnly?: boolean;
 	hidden?: boolean;
+	isBot?: boolean | string;
+	isAllowingBots?: boolean;
 }
 
 export interface RoomBattleOptions {
@@ -702,7 +705,7 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 			// all players have joined, start the battle
 			// onCreateBattleRoom crashes if some users are unavailable at start of battle
 			// what do we do??? no clue but I guess just exclude them from the array for now
-			const users = this.players.map(player => player.getUser()).filter(Boolean) as User[];
+			const users = this.players.map(player => player.getUser()).filter(Boolean);
 			Rooms.global.onCreateBattleRoom(users, this.room, { rated: this.rated });
 			this.started = true;
 			this.room.add(`|uhtmlchange|invites|`);
@@ -909,7 +912,7 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 			p1, p2, p1score, this.room
 		);
 		for (const [i, rating] of ratings.entries()) {
-			if (rating) rating.isBot = playerIsBot[i];
+			if (rating) rating.isBot = !!playerIsBot[i];
 		}
 		void this.logBattle(score, ...ratings);
 		Chat.runHandlers('onBattleRanked', this, winnerid, ratings, [p1, p2].map(toID));
@@ -1404,7 +1407,7 @@ if (!PM.isParentProcess) {
 	global.Monitor = {
 		crashlog(error: Error, source = 'A simulator process', details: AnyObject | null = null) {
 			const repr = JSON.stringify([error.name, error.message, source, details]);
-			process.send!(`THROW\n@!!@${repr}\n${error.stack}`);
+			process.send!(`THROW\n@!!@${repr}\n${error.stack ?? error}`);
 		},
 		slow(text: string) {
 			process.send!(`CALLBACK\nSLOW\n${text}`);
@@ -1433,6 +1436,6 @@ if (!PM.isParentProcess) {
 		});
 	}
 
-	// eslint-disable-next-line no-eval
+	// oxlint-disable-next-line no-eval
 	PM.startRepl(cmd => eval(cmd));
 }

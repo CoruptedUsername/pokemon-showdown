@@ -7,6 +7,7 @@
  */
 
 import { FS } from '../../lib';
+import { RUBBA_DUB_SUB_MOVES } from '../../data/mods/gen9halloween/rulesets';
 
 interface Tandem {
 	species: string;
@@ -85,11 +86,11 @@ export const commands: Chat.ChatCommands = {
 	chatbats: 'petmodrandbats',
 	pmotm: 'petmodrandbats',
 	pmlc: 'petmodrandbats',
+	halloadvent: 'petmodrandbats',
 	petmodrandbats(target, room, user, connection, cmd) {
 		if (!target || cmd === 'petmodrandbats') return this.parse(`/help petmodrandbats`);
-		const format = Dex.formats.get(Dex.getAlias(cmd as ID) || cmd);
-		if (!format) return this.errorReply(`No format ${cmd} was found.`);
-		if (format.id === 'gen9randomtandem') return this.parse(`/help tandems`);
+		const format = Dex.formats.get(Dex.getAlias(Dex.toID(cmd)) || cmd);
+		if (!format.exists) return this.errorReply(`No format named "${cmd}" was found.`);
 
 		if (!this.runBroadcast()) return;
 
@@ -105,6 +106,11 @@ export const commands: Chat.ChatCommands = {
 			inexactMsg = `No Pok\u00e9mon named '${target}' was found in ${format}. Searching for '${searchResults[0].name}' instead.`;
 		}
 		const species = dex.species.get(searchResults[0].name);
+
+		if (species.id === 'petmodder') {
+			throw new Chat.ErrorMessage(`Showing all Petmodder sets would flood the chat, please search each forme individually.`);
+		}
+
 		const movesets = [];
 		const setsToCheck = [species];
 		if (species.otherFormes) setsToCheck.push(...species.otherFormes.map(pkmn => dex.species.get(pkmn)));
@@ -114,9 +120,14 @@ export const commands: Chat.ChatCommands = {
 			const sets = data.sets;
 			const level = data.level;
 			let buf = `<span class="gray">Moves for ${pokemon.name} in ${format.name}:</span><br/>`;
-			buf += `<b>Level</b>: ${level}`;
+			buf += `<b>Level</b>: ${level}<br/>`;
+
+			if (pokemon.id.includes('petmodder')) {
+				buf += `<b>Rubba Dub Sub move:</b> ${RUBBA_DUB_SUB_MOVES[Dex.toID(species.forme)]}`;
+			};
+
 			for (const set of sets) {
-				if (set.role) buf += `<details class="details"><summary>${set.role}</summary><br/>`;
+				if (set.role) buf += `<details class="details"><summary>${set.role}</summary>`;
 				if (dex.gen === 9 && set.teraTypes) {
 					buf += `<b>Tera Type${Chat.plural(set.teraTypes)}</b>: ${set.teraTypes.join(', ')}<br/>`;
 				}
@@ -144,6 +155,7 @@ export const commands: Chat.ChatCommands = {
 		`/pmotm [pokemon] - Shows sets of a Pokemon in the Pet Mod of the Month.`,
 		`/pmlc [pokemon] - Shows sets of a Pokemon in the Pet Mod Leader's Choice`,
 		`/chatbats [pokemon] - Shows sets of a Pokemon in [Gen 9] Chatbats.`,
+		`/halloadvent [pokemon] - Shows sets of a Pokemon in [Gen 9] Pet Mods's Halloween! Random Battle`,
 	],
 	tandems(target, room, user, connection, cmd) {
 		if (!target) return this.parse(`/help tandems`);

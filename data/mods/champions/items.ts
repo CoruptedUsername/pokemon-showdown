@@ -29,7 +29,11 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	},
 	adrenalineorb: {
 		inherit: true,
-		isNonstandard: "Past",
+		onAfterBoost(boost, target, source, effect) {
+			if (effect.name === 'Intimidate' && target.boosts['spe'] < 6 && boost.atk) {
+				target.useItem();
+			}
+		},
 	},
 	aerodactylite: {
 		inherit: true,
@@ -56,10 +60,6 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		isNonstandard: null,
 	},
 	apicotberry: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
-	assaultvest: {
 		inherit: true,
 		isNonstandard: "Past",
 	},
@@ -155,14 +155,6 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		inherit: true,
 		isNonstandard: "Past",
 	},
-	choiceband: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
-	choicespecs: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
 	clearamulet: {
 		inherit: true,
 		isNonstandard: "Past",
@@ -192,10 +184,6 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		isNonstandard: "Past",
 	},
 	custapberry: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
-	darkranite: {
 		inherit: true,
 		isNonstandard: "Past",
 	},
@@ -327,10 +315,6 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		inherit: true,
 		isNonstandard: "Past",
 	},
-	flameorb: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
 	flameplate: {
 		inherit: true,
 		isNonstandard: "Past",
@@ -449,7 +433,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	},
 	heatranite: {
 		inherit: true,
-		isNonstandard: "Past",
+		isNonstandard: null,
 	},
 	heavyball: {
 		inherit: true,
@@ -514,6 +498,14 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	lansatberry: {
 		inherit: true,
 		isNonstandard: "Past",
+	},
+	latiasite: {
+		inherit: true,
+		isNonstandard: null,
+	},
+	latiosite: {
+		inherit: true,
+		isNonstandard: null,
 	},
 	leafstone: {
 		inherit: true,
@@ -640,10 +632,6 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		isNonstandard: "Past",
 	},
 	mindplate: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
-	mirrorherb: {
 		inherit: true,
 		isNonstandard: "Past",
 	},
@@ -955,6 +943,10 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		inherit: true,
 		isNonstandard: "Past",
 	},
+	tatsugirinite: {
+		inherit: true,
+		isNonstandard: null,
+	},
 	throatspray: {
 		inherit: true,
 		isNonstandard: "Past",
@@ -964,10 +956,6 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		isNonstandard: "Past",
 	},
 	timerball: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
-	toxicorb: {
 		inherit: true,
 		isNonstandard: "Past",
 	},
@@ -1004,10 +992,6 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		isNonstandard: null,
 	},
 	waterstone: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
-	weaknesspolicy: {
 		inherit: true,
 		isNonstandard: "Past",
 	},

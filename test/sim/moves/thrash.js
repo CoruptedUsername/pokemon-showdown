@@ -21,7 +21,7 @@ describe('Thrash [Gen 1]', () => {
 		assert.equal(nidoking.volatiles['lockedmove'].time, 2);
 		battle.makeChoices();
 		battle.makeChoices();
-		assert(battle.log.includes('|-start|p1a: Nidoking|confusion|[silent]'));
+		assert.log(battle, '|-start|p1a: Nidoking|confusion|[silent]');
 		assert(!nidoking.volatiles['lockedmove']);
 		assert(nidoking.volatiles['confusion']);
 	});
@@ -38,7 +38,7 @@ describe('Thrash [Gen 1]', () => {
 		battle.makeChoices();
 		battle.makeChoices();
 		battle.makeChoices();
-		assert(battle.log.includes('|-start|p1a: Nidoking|confusion|[silent]'));
+		assert.log(battle, '|-start|p1a: Nidoking|confusion|[silent]');
 		assert(!nidoking.volatiles['lockedmove']);
 		assert(nidoking.volatiles['confusion']);
 	});
@@ -72,10 +72,9 @@ describe('Thrash [Gen 1]', () => {
 			{ species: "Alakazam", moves: ['substitute'] },
 		]]);
 		const nidoking = battle.p1.active[0];
-		const alakazam = battle.p2.active[0];
 		battle.makeChoices();
 		assert(nidoking.volatiles['lockedmove']);
-		assert(alakazam.subFainted);
+		assert.log(battle, '|-end|p2a: Alakazam|Substitute');
 	});
 
 	it("Thrash is paused when asleep or frozen", () => {
@@ -116,6 +115,6 @@ describe('Thrash [Gen 1]', () => {
 		assert.equal(nidoking.volatiles['lockedmove'].accuracy, 168);
 		battle.makeChoices();
 		assert.equal(nidoking.volatiles['lockedmove'].accuracy, 84);
-		assert(battle.log.some(line => line.includes('-miss|p1a: Nidoking')));
+		assert.log(battle, '-miss|p1a: Nidoking');
 	});
 });

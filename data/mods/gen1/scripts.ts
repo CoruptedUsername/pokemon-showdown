@@ -187,8 +187,6 @@ export const Scripts: ModdedBattleScriptsData = {
 				return;
 			}
 
-			if (target?.subFainted) target.subFainted = null;
-
 			this.battle.setActiveMove(move, pokemon, target);
 
 			if (pokemon.moveThisTurn || !this.battle.runEvent('BeforeMove', pokemon, target, move)) {
@@ -213,6 +211,7 @@ export const Scripts: ModdedBattleScriptsData = {
 
 				if (!lockedMove && move.id !== pokemon.side.lastEnemySelectedMove) {
 					this.battle.hint("Desync Clause Mod activated!");
+					this.battle.debug("Desync Clause Mod", move.id, pokemon.side.lastEnemySelectedMove);
 					this.battle.hint(
 						"In Gen 1, if both players would see the same Pokémon using different moves, " +
 						"the Pokemon defaults to the move shown from the perspective of the player controlling that Pokémon."
@@ -327,8 +326,8 @@ export const Scripts: ModdedBattleScriptsData = {
 				return false;
 			}
 
-			if (sourceEffect) attrs += `|[from] ${this.battle.dex.conditions.get(sourceEffect).name}`;
-			this.battle.addMove('move', pokemon, move.name, `${target}${attrs}`);
+			if (sourceEffect) attrs += `|[from] ${sourceEffect.fullname}`;
+			this.battle.addMove('move', pokemon, move.name, `${target!}${attrs}`);
 
 			if (!this.battle.singleEvent('Try', move, null, pokemon, target, move)) {
 				return true;
@@ -465,6 +464,7 @@ export const Scripts: ModdedBattleScriptsData = {
 				this.battle.lastDamage = 0;
 			}
 
+			const targetHadSubstitute = !!target.volatiles['substitute'];
 			// If damage is 0 and not false it means it didn't miss, let's calc.
 			if (damage !== false) {
 				if (move.multihit) {
@@ -478,6 +478,7 @@ export const Scripts: ModdedBattleScriptsData = {
 						}
 					}
 					hits = Math.floor(hits);
+					let brokeSubstitute = false;
 					// In gen 1, all the hits have the same damage for multihits move
 					let moveDamage: number | undefined | false = 0;
 					let i: number;
@@ -487,16 +488,21 @@ export const Scripts: ModdedBattleScriptsData = {
 						moveDamage = this.moveHit(target, pokemon, move);
 						if (moveDamage === false) break;
 						damage = (moveDamage || 0);
-						// Move damage is fixed to be the first move's damage
-						if (i === 0) move.damage = damage;
-						if (target.subFainted) {
+						if (i !== 0) continue;
+
+						// Breaking Substitute on hit one ends the move without announcing a hit count
+						if (targetHadSubstitute && !target.volatiles['substitute']) {
+							brokeSubstitute = true;
 							i++;
 							break;
 						}
+						// Move damage is fixed to be the first move's damage
+						// Substitute absorbs the hit and returns 0. Read the uncapped damage for subsequent hits
+						move.damage = targetHadSubstitute ? this.battle.lastDamage : damage;
 					}
 					move.damage = null;
 					if (i === 0) return 1;
-					this.battle.add('-hitcount', target, i);
+					if (!brokeSubstitute) this.battle.add('-hitcount', target, i);
 				} else {
 					damage = this.moveHit(target, pokemon, move);
 				}
@@ -507,7 +513,7 @@ export const Scripts: ModdedBattleScriptsData = {
 			}
 
 			if (move.selfdestruct) {
-				if (!target.subFainted) {
+				if (!targetHadSubstitute || target.volatiles['substitute']) {
 					this.battle.faint(pokemon, pokemon, move);
 				} else {
 					this.battle.hint(`In Gen 1, the user of ${move.name} will not take damage if it breaks a Substitute.`);
@@ -739,8 +745,9 @@ export const Scripts: ModdedBattleScriptsData = {
 					}
 				}
 			}
-			if (move.selfSwitch && pokemon.hp) {
-				pokemon.switchFlag = move.selfSwitch === true ? true : this.dex.toID(move.selfSwitch);
+			if (move.selfSwitch && pokemon.hp && !pokemon.volatiles['commanded'] &&
+				(this.battle.canSwitch(pokemon.side) || move.id === 'revivalblessing')) {
+				pokemon.switchFlag = move.id;
 			}
 
 			return damage;
@@ -791,7 +798,7 @@ export const Scripts: ModdedBattleScriptsData = {
 			}
 
 			// Let's check if we are in middle of a partial trap sequence to return the previous damage.
-			if (source.volatiles['partialtrappinglock'] && (target === source.volatiles['partialtrappinglock'].locked)) {
+			if (target === source.volatiles['partialtrappinglock']?.locked) {
 				return source.volatiles['partialtrappinglock'].damage;
 			}
 

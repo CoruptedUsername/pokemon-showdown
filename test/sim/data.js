@@ -108,11 +108,6 @@ describe('Dex data', () => {
 				}
 			}
 
-			if (entry.evoItem) {
-				const item = Dex.items.get(entry.evoItem);
-				assert.equal(entry.evoItem, item.exists && item.name, `Misspelled/nonexistent evo item "${entry.evoItem}" of ${entry.name}`);
-			}
-
 			const battleOnly = (entry.forme || '').includes('Mega') || entry.forme === 'Primal' ? entry.baseSpecies : entry.battleOnly;
 			if (entry.requiredAbility) {
 				assert(entry.battleOnly, `Forme ${entry.name} with requiredAbility must have battleOnly`);
@@ -122,6 +117,91 @@ describe('Dex data', () => {
 			}
 			if (entry.requiredMove) {
 				assert(battleOnly || entry.changesFrom, `Forme ${entry.name} with requiredMove must have battleOnly or changesFrom`);
+			}
+
+			// evolution
+			switch (entry.evoType) {
+			case 'useItem':
+			case 'levelHold':
+				assert(entry.evoItem, `${entry.name} with evoType ${entry.evoType} must have an evoItem`);
+				break;
+			case 'levelMove':
+				assert(entry.evoMove, `${entry.name} with evoType levelMove must have an evoMove`);
+				break;
+			case 'levelExtra':
+			case 'other':
+				assert(typeof entry.evoCondition === 'string' && entry.evoCondition.trim(), `${entry.name} with evoType ${entry.evoType} must have an evoCondition`);
+				break;
+			case 'trade':
+			case 'levelFriendship':
+				break;
+			default:
+				assert.equal(entry.evoType, undefined, `${entry.name} has an unrecognized evoType ${entry.evoType}`);
+				if (entry.prevo) assert(entry.evoLevel, `${entry.name} without an evoType must have an evoLevel`);
+			}
+			if (entry.evoItem) {
+				const item = Dex.items.get(entry.evoItem);
+				assert.equal(entry.evoItem, item.exists && item.name, `Misspelled/nonexistent evo item "${entry.evoItem}" of ${entry.name}`);
+			}
+			if (entry.evoMove) {
+				const move = Dex.moves.get(entry.evoMove);
+				assert.equal(entry.evoMove, move.exists && move.name, `Misspelled/nonexistent evo move "${entry.evoMove}" of ${entry.name}`);
+			}
+			if (entry.evoLevel !== undefined) {
+				assert(Number.isInteger(entry.evoLevel) && entry.evoLevel >= 1 && entry.evoLevel <= 100, `Evolution level of ${entry.name} must be an integer between 1 and 100`);
+			}
+		}
+	});
+
+	it('should have unique Pokedex names and formes within each species', () => {
+		const languages = ['en', ...fs.readdirSync(`${Dex.dataDir}/text`, { withFileTypes: true })
+			.filter(entry => entry.isDirectory())
+			.map(entry => entry.name)];
+		for (const language of languages) {
+			const text = Dex.loadTextData(language).Pokedex;
+			const speciesValues = new Map();
+			for (const id in text) {
+				const entry = text[id];
+				const species = Dex.species.get(id);
+				let values = speciesValues.get(species.baseSpecies);
+				if (!values) {
+					values = { name: new Map(), forme: new Map() };
+					speciesValues.set(species.baseSpecies, values);
+				}
+				for (const field of ['name', 'forme']) {
+					const value = entry[field];
+					if (typeof value !== 'string') continue;
+					const duplicate = values[field].get(value);
+					assert.equal(
+						duplicate, undefined,
+						`${language} ${species.baseSpecies} formes ${duplicate} and ${id} have the same ${field} "${value}"`
+					);
+					values[field].set(value, id);
+				}
+			}
+		}
+	});
+
+	it.skip('should only have necessary baseSpecies text on base species entries', () => {
+		const languages = ['en', ...fs.readdirSync(`${Dex.dataDir}/text`, { withFileTypes: true })
+			.filter(entry => entry.isDirectory())
+			.map(entry => entry.name)];
+		for (const language of languages) {
+			const path = language === 'en' ? 'pokedex' : `${language}/pokedex`;
+			const rawText = Dex.loadTextFile(path, 'PokedexText', language !== 'en');
+			for (const id in rawText) {
+				const entry = rawText[id];
+				const species = Dex.species.get(id);
+				if (entry.baseSpecies !== undefined) {
+					assert.equal(
+						species.name, species.baseSpecies,
+						`${language} ${id} has baseSpecies text, but is not a base species entry`
+					);
+					assert.notEqual(
+						entry.baseSpecies, entry.name,
+						`${language} ${id} should omit baseSpecies text when it is the same as its name`
+					);
+				}
 			}
 		}
 	});
